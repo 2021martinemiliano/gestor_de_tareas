@@ -1,0 +1,45 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 400px;
+}
+h1 { text-align: center; color: #333; }
+.add-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.add-form input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.btn-add {
+    background: #007bff; color: white;
+    border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer;
+}
+.task-list { list-style: none; padding: 0; }
+.task-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #fdfdfd; border: 1px solid #eee;
+    padding: 15px; margin-bottom: 10px; border-radius: 5px;
+}
+/* Estilo dinámico para tareas completadas */
+.completed {
+    background: #e8f5e9;
+    text-decoration: line-through;
+    color: #6c757d;
+}
+.btn-check { text-decoration: none; background: #28a745; color: white; padding: 5px 10px; border-radius: 5px; }
+.btn-delete { text-decoration: none; background: #dc3545; color: white; padding: 5px 10px; border-radius: 5px; }
+.empty-msg { text-align: center; color: #888; }
