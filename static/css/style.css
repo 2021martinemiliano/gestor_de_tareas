@@ -1,45 +1,242 @@
+/* ==========================================================================
+   ESTILOS MODERNOS Y COLORIDOS PARA EL GESTOR DE TAREAS (CRITERIO BONUS)
+   ========================================================================== */
+
+:root {
+    --bg-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #c084fc 100%);
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --success: #10b981;
+    --success-hover: #059669;
+    --success-bg: #ecfdf5;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --danger-bg: #fef2f2;
+    --shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    --border-radius: 16px;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f7f6;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-gradient);
+    margin: 0;
+    padding: 0;
     display: flex;
     justify-content: center;
-    padding-top: 50px;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
 }
+
+/* Contenedor Principal (Efecto Tarjeta Flotante) */
 .container {
-    background: white;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    width: 400px;
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 460px;
+    margin: 20px;
+    transition: transform 0.3s ease;
 }
-h1 { text-align: center; color: #333; }
+
+/* Encabezado Principal */
+h1 {
+    text-align: center;
+    color: var(--text-main);
+    font-size: 2.2rem;
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-weight: 800;
+    background: linear-gradient(45deg, #4f46e5, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+/* Formulario de Entrada Inteligente */
 .add-form {
     display: flex;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
+
 .add-form input {
     flex: 1;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    padding: 14px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s ease;
+    color: var(--text-main);
 }
+
+/* Animación de foco en el Input */
+.add-form input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
 .btn-add {
-    background: #007bff; color: white;
-    border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer;
+    background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
+    color: white;
+    border: none;
+    padding: 0 22px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
 }
-.task-list { list-style: none; padding: 0; }
+
+.btn-add:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(99, 102, 241, 0.4);
+}
+
+/* Lista de Tareas */
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Tarjeta individual de Tarea */
 .task-item {
-    display: flex; justify-content: space-between; align-items: center;
-    background: #fdfdfd; border: 1px solid #eee;
-    padding: 15px; margin-bottom: 10px; border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9fafb;
+    border: 1px solid #f3f4f6;
+    border-left: 5px solid var(--primary); /* Línea de color a la izquierda */
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    transition: all 0.25s ease;
 }
-/* Estilo dinámico para tareas completadas */
-.completed {
-    background: #e8f5e9;
+
+/* Efecto Hover sobre la Tarea */
+.task-item:hover {
+    transform: translateX(4px);
+    background: #ffffff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-color: #e5e7eb;
+    border-left-color: var(--primary);
+}
+
+.task-name {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    font-weight: 500;
+    word-break: break-word;
+    padding-right: 10px;
+}
+
+/* ==========================================================================
+   DISEÑO DINÁMICO PARA TAREAS COMPLETADAS (REQUISITO EXIGIDO EN EL TP)
+   ========================================================================== */
+.task-item.completed {
+    background: var(--success-bg);
+    border-color: #d1fae5;
+    border-left-color: var(--success);
+}
+
+.task-item.completed .task-name {
     text-decoration: line-through;
-    color: #6c757d;
+    color: #a3a3a3;
+    font-weight: 400;
 }
-.btn-check { text-decoration: none; background: #28a745; color: white; padding: 5px 10px; border-radius: 5px; }
-.btn-delete { text-decoration: none; background: #dc3545; color: white; padding: 5px 10px; border-radius: 5px; }
-.empty-msg { text-align: center; color: #888; }
+
+/* Contenedor de Botones de Acción */
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Botón Completar (Check) */
+.btn-check {
+    text-decoration: none;
+    background: #ffffff;
+    color: var(--success);
+    border: 2px solid #d1fae5;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.btn-check:hover {
+    background: var(--success);
+    color: white;
+    border-color: var(--success);
+    transform: scale(1.08);
+}
+
+/* Botón Eliminar (Tacho de basura) */
+.btn-delete {
+    text-decoration: none;
+    background: #ffffff;
+    color: var(--danger);
+    border: 2px solid #fee2e2;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.btn-delete:hover {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger);
+    transform: scale(1.08);
+}
+
+/* Mensaje de Lista Vacía */
+.empty-msg {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1rem;
+    padding: 30px 10px;
+    font-style: italic;
+}
+
+/* Personalización de la barra de desplazamiento (Scrollbar) */
+.task-list::-webkit-scrollbar {
+    width: 6px;
+}
+.task-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+.task-list::-webkit-scrollbar-thumb {
+    background: #c7d2fe;
+    border-radius: 10px;
+}
+.task-list::-webkit-scrollbar-thumb:hover {
+    background: #a5b4fc;
+}
