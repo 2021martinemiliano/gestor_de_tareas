@@ -2,34 +2,36 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Gestor de Tareas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas Pro</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <div class="container">
         <h1>Mis Tareas</h1>
+        <p class="subtitle">Organizador diario e inteligente</p>
         
         <form action="{{ url_for('agregar') }}" method="POST" class="add-form">
-            <input type="text" name="nombre_tarea" placeholder="Ej: Comprar pan..." required>
-            <button type="submit" class="btn-add">Agregar Tarea</button>
+            <input type="text" name="nombre_tarea" placeholder="¿Qué vas a hacer hoy?..." autocomplete="off" required>
+            <button type="submit" class="btn-add">+ Añadir</button>
         </form>
 
         <ul class="task-list">
             {% for tarea in tareas %}
                 <li class="task-item {% if tarea.completada %}completed{% endif %}">
                     <span class="task-name">
-                        {{ loop.index }}. {{ tarea.nombre }}
+                        {{ tarea.nombre }}
                     </span>
                     
                     <div class="actions">
                         {% if not tarea.completada %}
-                            <a href="{{ url_for('completar', num=loop.index) }}" class="btn-check">✔</a>
+                            <a href="{{ url_for('completar', num=loop.index) }}" class="btn-check" title="Marcar como completada">✔</a>
                         {% endif %}
-                        <a href="{{ url_for('eliminar', num=loop.index) }}" class="btn-delete">🗑️</a>
+                        <a href="{{ url_for('eliminar', num=loop.index) }}" class="btn-delete" title="Eliminar tarea">🗑️</a>
                     </div>
                 </li>
             {% else %}
-                <p class="empty-msg">La lista está vacía. ¡Agregá una tarea!</p>
+                <p class="empty-msg">✨ ¡No tenés tareas pendientes! Disfrutá tu día.</p>
             {% endfor %}
         </ul>
     </div>
